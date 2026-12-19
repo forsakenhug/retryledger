@@ -15,6 +15,8 @@ def read_report(path):
     if len(data) > MAX_BYTES:
         raise ValueError(f"{path}: report larger than 32 MiB")
     document = data.decode("utf-8-sig")
+    if "\x00" in document:
+        raise ValueError(f"{path}: expected UTF-8 XML without NUL characters")
     if "<!DOCTYPE" in document:
         raise ValueError(f"{path}: XML document types are not supported")
     root = ET.fromstring(document)
@@ -62,7 +64,10 @@ def reconcile(reports):
             raise ValueError(f"{shard}: attempt 1 baseline is missing")
         history = {}
         for attempt, path in sorted(attempts.items()):
-            for key, status in read_report(path).items():
+            observed = read_report(path)
+            if attempt == 1 and not observed:
+                raise ValueError(f"{path}: baseline has no test cases")
+            for key, status in observed.items():
                 if attempt != 1 and key not in history:
                     raise ValueError(f"{path}: retry contains a test absent from {shard}'s baseline: {key!r}")
                 history.setdefault(key, []).append({"attempt": attempt, "status": status})

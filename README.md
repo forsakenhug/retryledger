@@ -21,7 +21,7 @@ stdout to a file if needed. Do not replace the original JUnit reports.
 ## Input contract
 
 - Supply one `--report ATTEMPT SHARD XML` per report. Every shard must have an
-  attempt 1 baseline; later reports may be partial. Input order does not matter.
+  nonempty attempt 1 baseline; later reports may be partial. Input order does not matter.
   Retry attempt numbers may have gaps. Keep the same logical shard identifier
   even if a retry runs on another worker.
 - A test identity is `(shard, classname, name)`, or
