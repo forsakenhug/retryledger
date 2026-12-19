@@ -1,0 +1,4 @@
+<testsuite name="retry">
+  <testcase classname="demo" name="retryable"/>
+  <testcase classname="demo" name="still-broken"><skipped/></testcase>
+</testsuite>

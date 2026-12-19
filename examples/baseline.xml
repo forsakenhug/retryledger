@@ -1,0 +1,5 @@
+<testsuite name="example">
+  <testcase classname="demo" name="untouched"/>
+  <testcase classname="demo" name="retryable"><failure/></testcase>
+  <testcase classname="demo" name="still-broken"><error/></testcase>
+</testsuite>
